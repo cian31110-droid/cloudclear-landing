@@ -71,16 +71,6 @@
   .wrap{max-width:680px; margin:0 auto; padding:0 20px 56px;}
   @media (min-width:760px){ .wrap{max-width:760px; padding:0 28px 72px;} }
 
-  /* draft strip */
-  .draft-strip{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    background:var(--brown-deep); color:var(--cream);
-    font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
-    padding:10px 16px; text-align:center;
-  }
-  @media (prefers-color-scheme: dark){ .draft-strip{background:#12160F; color:#EADFC2;} }
-  .draft-strip .dot{width:7px;height:7px;border-radius:50%;background:#E9C46A;flex:none}
-
   /* hero */
   .hero{ text-align:center; padding:36px 0 8px; }
   .sketch-frame{
@@ -199,26 +189,6 @@
   .world p{ margin:0; font-size:15px; color:var(--ink-soft); }
   .world h3{ font-size:16px; }
 
-  /* tagline picker */
-  .tag-options{ display:flex; flex-direction:column; gap:12px; }
-  .tag-option{
-    text-align:left; width:100%; cursor:pointer;
-    background:var(--paper); border:1.5px solid var(--line); border-radius:16px;
-    padding:16px 18px; font:inherit; color:var(--ink);
-    display:flex; gap:14px; align-items:flex-start;
-  }
-  .tag-option .tnum{
-    flex:none; width:30px; height:30px; border-radius:50%; border:1.5px solid var(--line-strong);
-    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; color:var(--ink-faint); margin-top:2px;
-  }
-  .tag-option .ttext{ font-family:"Caveat",cursive; font-size:25px; line-height:1.3; font-weight:600; }
-  .tag-option .tsub{ display:block; font-family:"Nunito",sans-serif; font-size:14px; color:var(--ink-faint); margin-top:3px; line-height:1.45;}
-  .tag-option[aria-pressed="true"]{ border-color:var(--sage-deep); background:var(--sage-wash); }
-  .tag-option[aria-pressed="true"] .tnum{ background:var(--sage-deep); border-color:var(--sage-deep); color:#fff; }
-  @media (prefers-color-scheme: dark){ .tag-option[aria-pressed="true"] .tnum{color:#22301F;} }
-  .tag-status{ margin:14px 2px 0; font-size:15px; color:var(--ink-soft); min-height:1.5em; }
-  .tag-status strong{ color:var(--sage-deep); }
-
   /* brand kit */
   .logo-row{ display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
   .logo-thumb{
@@ -265,8 +235,6 @@
 </head>
 <body>
 
-<div class="draft-strip"><span class="dot" aria-hidden="true"></span> Draft for approval — brand kit &amp; landing page</div>
-
 <div class="wrap">
 
   <!-- HERO -->
@@ -282,7 +250,6 @@
         Get the app — Open CloudClear
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="btn btn-ghost" href="#taglines">Pick a tagline</a>
     </div>
     <p class="hero-note">This is the link to open and use the app. It opens in the browser on your phone — no download from a store needed — and you can add it to your home screen from there.</p>
   </header>
@@ -389,33 +356,6 @@
 
   <hr class="divider" />
 
-  <!-- TAGLINES -->
-  <section aria-labelledby="tag-h" id="taglines">
-    <p class="kicker">for approval</p>
-    <h2 id="tag-h">Choose the tagline</h2>
-    <p class="lede">Three options, all in Mochi's voice — calm, kind, no shame. Tap one to preview it under the logo at the top of this page, then tell Edith which one you'd like to keep.</p>
-    <div class="tag-options" role="group" aria-label="Tagline options">
-      <button type="button" class="tag-option" data-tagline="Grow a little calmer, one day at a time." aria-pressed="false">
-        <span class="tnum" aria-hidden="true">1</span>
-        <span><span class="ttext">Grow a little calmer, one day at a time.</span>
-        <span class="tsub">The gentle all-rounder — about calm, not just quitting.</span></span>
-      </button>
-      <button type="button" class="tag-option" data-tagline="Quit gently. Grow steadily." aria-pressed="true">
-        <span class="tnum" aria-hidden="true">2</span>
-        <span><span class="ttext">Quit gently. Grow steadily.</span>
-        <span class="tsub">The short one — clear, steady, easy to remember.</span></span>
-      </button>
-      <button type="button" class="tag-option" data-tagline="Every day without vaping helps Mochi grow." aria-pressed="false">
-        <span class="tnum" aria-hidden="true">3</span>
-        <span><span class="ttext">Every day without vaping helps Mochi grow.</span>
-        <span class="tsub">The Mochi one — says exactly how the app works.</span></span>
-      </button>
-    </div>
-    <p class="tag-status" id="tagStatus" aria-live="polite">Currently previewing: <strong>Option 2 — “Quit gently. Grow steadily.”</strong></p>
-  </section>
-
-  <hr class="divider" />
-
   <!-- BRAND KIT -->
   <section aria-labelledby="brand-h">
     <p class="kicker">brand kit</p>
@@ -483,27 +423,6 @@
 
 <script>
   (function(){
-    var heroTagline = document.getElementById('heroTagline');
-    var tagStatus = document.getElementById('tagStatus');
-    var options = Array.prototype.slice.call(document.querySelectorAll('.tag-option'));
-    var labels = {
-      'Grow a little calmer, one day at a time.': 'Option 1',
-      'Quit gently. Grow steadily.': 'Option 2',
-      'Every day without vaping helps Mochi grow.': 'Option 3'
-    };
-    options.forEach(function(btn){
-      btn.addEventListener('click', function(){
-        options.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
-        btn.setAttribute('aria-pressed','true');
-        var text = btn.getAttribute('data-tagline');
-        heroTagline.textContent = text;
-        tagStatus.innerHTML = 'Currently previewing: <strong>' + labels[text] + ' — \u201C' + text + '\u201D</strong> — tell Edith this is the one if you\u2019d like to keep it.';
-        if (window.scrollY > 320) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      });
-    });
-
     var toast = document.getElementById('toast');
     var toastTimer = null;
     function showToast(msg){
